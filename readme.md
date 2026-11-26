@@ -1,4 +1,4 @@
-# For Kaleshi — A Romantic Proposal Experience
+# For garima — A Romantic Proposal Experience
 
 A 20-scene romantic proposal experience: a cinematic intro, soulful shayaris, cute compliments & banter, cheeky pickup lines, interactive love compatibility meter, handwritten secret letter, surprise gift, interactive heartbeat sensor, the big proposal with runaway "No" button, cake wish ceremony, and a grand celebration finale.
 
