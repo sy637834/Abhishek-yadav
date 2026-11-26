@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12000f">
+<title>For Kaleshi ❤️ | A Proposal Just For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Great+Vibes&family=Playfair+Display:wght@500;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<!-- Ambient layers -->
+<div id="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="hearts" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"></div>
+<div id="ring" aria-hidden="true"></div>
+<div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="wipe" aria-hidden="true"></div>
+
+<!-- Intro -->
+<div id="intro">
+  <div class="intro-inner">
+    <div class="orb">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <svg class="orb-text" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="orbPath" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"/></defs>
+        <text><textPath href="#orbPath" textLength="520" lengthAdjust="spacing">WILL YOU BE MINE? ✦ KALESHIKESHI ✦ FOREVER &amp; ALWAYS ✦ MY KALESHII ✦</textPath></text>
+      </svg>
+      <span class="sat a"></span><span class="sat b"></span><span class="sat c"></span>
+      <span class="orb-heart">💍</span>
+    </div>
+    <div class="small intro-kicker">A HEARTFELT PROPOSAL FOR SOMEONE EXTRAORDINARY</div>
+    <div class="intro-title">For Kaleshi 💖</div>
+    <button class="btn" id="startBtn">Tap To Open My Heart ✨</button>
+    <div class="intro-hint">Turn the sound on for the full romantic experience 🎶</div>
+  </div>
+</div>
+
+<!-- HUD -->
+<div class="progress"><div id="progress"></div></div>
+<div class="header"><span class="dot"></span><span id="counter">01 / 20</span></div>
+
+<button id="musicBtn" onclick="toggleMusic()" aria-label="Toggle music">
+  <span class="eq"><i></i><i></i><i></i><i></i></span>
+  <span id="musicLabel">Music OFF</span>
+</button>
+
+<main id="app">
+
+<!-- 1 -->
+<section class="scene" id="s1">
+<div class="content">
+<div class="small">A HEARTFELT PROPOSAL FOR SOMEONE EXTRAORDINARY</div>
+<div class="emoji">✨💍✨</div>
+<div class="script">Hey Kaleshi...</div>
+<h1>There's Something My Heart Has Been Hiding...</h1>
+<div class="divider"></div>
+<p>Today is not just another ordinary day. Today is the day I gather all my courage to tell you what you truly mean to me.</p>
+<button class="btn" onclick="go(2)">Enter My Heart ❤️</button>
+</div>
+<div class="bottom">A magical confession created only for Kaleshi 🌹</div>
+</section>
+
+<!-- 2 -->
+<section class="scene" id="s2">
+<div class="content">
+<div class="emoji">🙈🌶️💕</div>
+<div class="script">Meri Pyaari Kaleshi</div>
+<h1>Why "Kaleshi"? Because You Stole My Peace! 🤭</h1>
+<div class="card">
+<p>Tumhara naam bhale hi 'Kaleshi' rakh diya ho, par sach toh yeh hai ki tumhare aane se meri zindagi mein behisaab sukoon aur muskurahatein aayi hain.</p>
+<p>Har chhoti nok-jhok, har cute sa gussa, aur fir woh pyara sa face banana... honestly, I wouldn't trade your sweet drama for anything in the world!</p>
+<p class="quote">"Kalesh bhi manzoor hai tera, bas har kalesh ke baad gale lagane wali tu honi chahiye." 🌹</p>
+</div>
+<button class="btn" onclick="go(3)">Why You're Special 💗</button>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="scene" id="s3">
+<div class="content">
+<div class="emoji">👀✨💖</div>
+<div class="script">Your Smile</div>
+<h1>My Favourite Kind Of Magic</h1>
+<div class="card">
+<p>There are billions of people in this world, but your genuine smile has a warmth that stops time for me.</p>
+<p>Jab tum hasti ho na Kaleshi, poori duniya ek taraf aur tumhari muskaan ek taraf.</p>
+<p class="quote">"If happiness had a face, it would look exactly like you smiling at me."</p>
+</div>
+<button class="btn" onclick="go(4)">A Shayari Just For You 🌹</button>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="scene" id="s4">
+<div class="content">
+<div class="emoji">✍️🥀</div>
+<div class="script">Shayari For Kaleshi</div>
+<h1>Dil Ke Alfaaz...</h1>
+<div class="card">
+<p class="quote">"Khuda ne bhi kya fursat mein tarasha hai tujhe,<br>
+Thoda sa kalesh aur behisaab pyaar se sajaya hai tujhe,<br>
+Dil toh pehle hi de baithe the hum tujhpe,<br>
+Ab har aane wali subah mein maanga hai tujhe."</p>
+<div class="divider"></div>
+<p>You are the sweetest poem written in the book of my life. ❤️</p>
+</div>
+<button class="btn" onclick="go(5)">Test Our Connection ⚡</button>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="scene" id="s5">
+<div class="content">
+<div class="emoji">⚡💖🔥</div>
+<div class="script">Compatibility Test</div>
+<h1>The Kalesh &amp; Love Frequency! ⚡</h1>
+<div class="card">
+<p>Let's run a scientific analysis on our dynamic compatibility...</p>
+<div class="meter-box">
+<div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+<div class="meter-val" id="meterVal">0%</div>
+<button class="btn" id="meterBtn" onclick="runLoveMeter()">Scan Our Bond ✨</button>
+<div class="meter-result" id="meterResult">
+<div class="meter-badge">Soulmate Frequency: <b>1000%</b> 💖</div>
+<div class="meter-badge">Kalesh Tolerance: <b>Lifetime Guarantee</b> 🛡️</div>
+<p class="quote">"Verdict: Made for each other. Strictly non-refundable!" 💍</p>
+</div>
+</div>
+</div>
+<button class="btn" onclick="go(6)">Cheeky Line #01 😉</button>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="scene" id="s6">
+<div class="content">
+<div class="emoji">😉💘</div>
+<div class="script">Pickup Line #01</div>
+<div class="card">
+<p class="small">A LITTLE CHEESY, BUT 100% TRUE</p>
+<h1>Are You A Magician, Kaleshi?</h1>
+<p class="quote">"Because whenever I look at you, the entire world fades away." ✨</p>
+<div class="divider"></div>
+<p>Cheesy? Haan thoda sa! Par tumhare saamne aate hi dil ka compass hil jaata hai! 😂❤️</p>
+</div>
+<button class="btn" onclick="go(7)">Another One 😎</button>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="scene" id="s7">
+<div class="content">
+<div class="emoji">🌙💫</div>
+<div class="script">Pickup Line #02</div>
+<div class="card">
+<h1>Do You Have A Compass?</h1>
+<p class="quote">"Because I keep getting hopelessly lost in your eyes... and honestly, I never want to find my way back." 🌌</p>
+<div class="divider"></div>
+<p>Log kehte hain taare tod laaunga, par Kaleshi, mere poore aasmaan ka sabse chamakta sitara toh tum hi ho! 💕</p>
+</div>
+<button class="btn" onclick="go(8)">3 Secrets 🔐</button>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="scene" id="s8">
+<div class="content">
+<div class="emoji">✨🌷</div>
+<div class="script">Why I Fell For You</div>
+<h1>3 Things That Stole My Heart</h1>
+<div class="card">
+<div class="reasons-list">
+<div class="reason-pill" onclick="popReason(this)">
+<span class="reason-icon">💖</span>
+<div><b>Your Pure Heart</b><p>Behind all the cute tantrums is the gentlest, sweetest soul.</p></div>
+</div>
+<div class="reason-pill" onclick="popReason(this)">
+<span class="reason-icon">✨</span>
+<div><b>Your Unfiltered Laughter</b><p>The adorable way you giggle at silly jokes and light up everything.</p></div>
+</div>
+<div class="reason-pill" onclick="popReason(this)">
+<span class="reason-icon">🏡</span>
+<div><b>Being My Safe Home</b><p>With you, I don't have to pretend. I can just be myself.</p></div>
+</div>
+</div>
+</div>
+<button class="btn" onclick="go(9)">A Secret Letter 💌</button>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="scene" id="s9">
+<div class="content">
+<div class="emoji">💌</div>
+<div class="script">Dear Kaleshi...</div>
+<p>Tap the love letter to open my heart.</p>
+<div class="gift-wrap">
+<div class="rays soft"></div>
+<div class="gift envelope" onclick="openLetter()" role="button" tabindex="0" aria-label="Open the letter">💌</div>
+</div>
+<div class="card paper reveal-box" id="letterText">
+<h2>To My Dearest Kaleshi ❤️</h2>
+<p>From random conversations to becoming the first thought when I wake up and the last before I sleep, you've quietly become my whole world.</p>
+<p>I don't just love you for who you are; I love who I become whenever I am around you.</p>
+<p class="quote">"You are my today, and all of my tomorrows." 💍</p>
+</div>
+<button class="btn" onclick="go(10)">My Vows To You 📜</button>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="scene" id="s10">
+<div class="content">
+<div class="emoji">📜🤝❤️</div>
+<div class="script">My Vows To Kaleshi</div>
+<h1>Official Kalesh-Proof Guarantees 🛡️</h1>
+<div class="card gold">
+<p><b>1.</b> Always listen to your daily gossips and 2 AM theories.</p>
+<p><b>2.</b> You will always get the last slice of pizza &amp; your favourite treats 🍕.</p>
+<p><b>3.</b> Whenever you get mad, I'll bring hugs and dessert, not arguments.</p>
+<p><b>4.</b> To choose you and love you, every single day, through every high and low.</p>
+<p class="quote">"Waada hai, chahe kitna bhi kalesh ho, haath kabhi nahi chhootega." ❤️</p>
+</div>
+<button class="btn" onclick="go(11)">Another Shayari 🌸</button>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="scene" id="s11">
+<div class="content">
+<div class="emoji">🌺💫</div>
+<div class="script">Deep In Love</div>
+<h1>Har Pal Tera Saath...</h1>
+<div class="card">
+<p class="quote">"Na chaand chahiye na sitaare chahiye,<br>
+Humein toh bas tere hothon ke muskaan sahare chahiye,<br>
+Zindagi ke har safar mein, har mod par,<br>
+Haathon mein bas tera haath pyaare chahiye."</p>
+<div class="divider"></div>
+<p>Just you and me, writing our own fairytale. 🌌</p>
+</div>
+<button class="btn" onclick="go(12)">A Special Gift 🎁</button>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="scene" id="s12">
+<div class="content">
+<div class="emoji">🎁✨</div>
+<div class="script">A Gift For Kaleshi</div>
+<h1>Tap To Unwrap My Heart 🎁</h1>
+<div class="gift-wrap">
+<div class="rays"></div>
+<div class="gift" onclick="openGift()" role="button" tabindex="0" aria-label="Open the gift">🎁</div>
+</div>
+<div class="card reveal-box" id="giftText">
+<h2>A Box Full Of Forever 💝</h2>
+<p>Inside this box is a lifetime supply of warm hugs, endless patience for your tantrums, and a heart that belongs entirely to you.</p>
+<p>Keep this safe, because something truly life-changing is waiting ahead! ✨</p>
+</div>
+<button class="btn" onclick="go(13)">Cheeky Line #03 😍</button>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="scene" id="s13">
+<div class="content">
+<div class="emoji">😍🧁</div>
+<div class="script">Pickup Line #03</div>
+<div class="card">
+<h1>Are You Made Of Sweetness?</h1>
+<p class="quote">"Because life before you was ordinary, and with you, it's an endless celebration!" 🍰</p>
+<div class="divider"></div>
+<p>And yes, even your spiced-up kaleshi mood is irresistibly cute! 😂💕</p>
+</div>
+<button class="btn" onclick="go(14)">My Queen 👑</button>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="scene" id="s14">
+<div class="content">
+<div class="emoji">👑✨</div>
+<div class="script">Queen Of My World</div>
+<h1>Queen Kaleshi 👑</h1>
+<div class="card gold">
+<p>You don't need a crown to be royal. Your confidence, your fiery spirit, your soft heart, and that irresistible charm already rule over my universe.</p>
+<p class="quote">"You are the queen of your life, and the forever ruler of my heart."</p>
+</div>
+<button class="btn" onclick="go(15)">Sync Our Heartbeats 💓</button>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="scene" id="s15">
+<div class="content">
+<div class="emoji">💓✨</div>
+<div class="script">Listen Closely</div>
+<h1>Can You Feel My Heartbeat? 💓</h1>
+<div class="card">
+<p>Place your finger on the heart below to sync our pulse...</p>
+<div class="heartbeat-box" onclick="touchHeart()" role="button" tabindex="0">
+<div class="heart-pulse-ring"></div>
+<div class="beating-heart" id="beatingHeart">💖</div>
+<div class="bpm-readout" id="bpmText">Tap To Sync Pulse</div>
+</div>
+<p id="heartSyncMsg" class="quote">"Whenever you are near, my heart races like this..."</p>
+</div>
+<button class="btn" onclick="go(16)">The Big Question... 💍</button>
+</div>
+</section>
+
+<!-- 16 -->
+<section class="scene" id="s16">
+<div class="content">
+<div class="emoji">💍💖🌹</div>
+<div class="script">The Question Of A Lifetime</div>
+<h1>Kaleshi, Will You Be Mine Forever? 💍</h1>
+<div class="card gold">
+<p>I don't just want a few chapters with you... I want the whole book.</p>
+<p>I want your morning smiles, your silly rants, your 2 AM gossips, and every bit of your cute kalesh for the rest of my life.</p>
+<p class="quote">"In a world of billions, my heart chose you. And it will choose you again and again."</p>
+<div class="proposal-actions">
+<button class="btn proposal-yes-btn" onclick="sayYes()">YES! A Million Times YES! 💍❤️</button>
+<button class="btn proposal-no-btn" id="runawayNo" onmouseover="dodgeNo()" onclick="dodgeNo()">No 🙈</button>
+</div>
+<div id="proposalFeedback" class="proposal-feedback"></div>
+</div>
+<button class="btn" onclick="go(17)">Make Our Wish ✨</button>
+</div>
+</section>
+
+<!-- 17 -->
+<section class="scene" id="s17">
+<div class="content">
+<div class="emoji">🕯️💍</div>
+<div class="script">Make A Wish For Us</div>
+<h1>Our Proposal Cake! 🎂</h1>
+<div class="card">
+<div class="cake-wrap" onclick="blow()" role="button" tabindex="0" aria-label="Blow the candles">
+<div class="candles">
+<i class="candle"><b class="flame"></b><s class="smoke"></s></i>
+<i class="candle"><b class="flame"></b><s class="smoke"></s></i>
+<i class="candle"><b class="flame"></b><s class="smoke"></s></i>
+</div>
+<div id="cake">🎂</div>
+</div>
+<h2>Close Your Eyes...</h2>
+<p>Make a heartfelt wish for our togetherness and tap the cake.</p>
+<p id="wish">Your special wish is waiting! 💗</p>
+</div>
+<button class="btn" onclick="go(18)">Our Tomorrow 🏡</button>
+</div>
+</section>
+
+<!-- 18 -->
+<section class="scene" id="s18">
+<div class="content">
+<div class="emoji">🏡☕✨</div>
+<div class="script">Growing Old Together</div>
+<h1>Our Little Dream World</h1>
+<div class="card">
+<p>Picture us years from now... sipping hot chai on a rainy evening, still giggling over inside jokes, having playful little arguments, and holding hands under the quiet stars.</p>
+<p class="quote">"Zindagi lambi nahi, bas tere saath khoobsurat honi chahiye."</p>
+</div>
+<button class="btn" onclick="go(19)">One Final Shayari 🌹</button>
+</div>
+</section>
+
+<!-- 19 -->
+<section class="scene" id="s19">
+<div class="content">
+<div class="emoji">🌹💖</div>
+<div class="script">Aakhri Vaada</div>
+<h1>Sirf Tum Aur Main...</h1>
+<div class="card">
+<p class="quote">"Haath thaam le mera, chalna hai bohot door tak,<br>
+Saath nibhaunga tera aakhri saans tak,<br>
+Kaleshi, tu sirf meri aashiqui nahi,<br>
+Meri zindagi ki sabse khoobsurat dua hai tu."</p>
+<div class="divider"></div>
+<p>Thank you for bringing so much magic into my life. ❤️</p>
+</div>
+<button class="btn" onclick="go(20)">The Grand Celebration 🎆</button>
+</div>
+</section>
+
+<!-- 20 -->
+<section class="scene" id="s20">
+<div class="content">
+<div class="emoji">💍🎉💖✨</div>
+<div class="script">Forever &amp; Always</div>
+<h1 class="finale-name">KALESHII!</h1>
+<div class="divider"></div>
+<div class="card gold">
+<p class="quote">"Tere naam se shuru ho meri har subah,<br>
+Tere aagosh mein dhal jaye har shaam,<br>
+Meri har khushi, meri har dua,<br>
+Hamesha ke liye ho gayi tere naam."</p>
+<div class="divider"></div>
+<h2 style="color:#ffe1a6">Locked In Forever — No Refund, No Returns! 💍❤️</h2>
+<p>To the girl who rules my world with her beauty, laughter, and irresistible kalesh.</p>
+<p class="small">MADE WITH ENDLESS LOVE ONLY FOR KALESHII 💖</p>
+</div>
+<div class="script sign">Forever Yours, Always 🌹</div>
+<button class="btn" onclick="replay()">Relive Our Story ↻</button>
+</div>
+</section>
+
+</main>
+
+<div class="nav-hint" id="navHint">Swipe or use ← → keys</div>
+
+<script src="/js/app.js" defer></script>
+</body>
+</html>
