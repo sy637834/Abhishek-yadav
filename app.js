@@ -1,5 +1,5 @@
 /* =========================================================
-   For Kaleshi — proposal interactions, particles & music
+   For Shreya — proposal interactions, particles & music
    ========================================================= */
 (() => {
   const TOTAL = 20;
@@ -25,9 +25,13 @@
   $$('.script').forEach((el) => {
     const glyphs = segment(el.textContent.trim());
     el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = glyphs
-      .map((g, i) => `<span class="ch" aria-hidden="true" style="--i:${i}">${g}</span>`)
-      .join('');
+    let html = '<span class="word" aria-hidden="true">';
+    glyphs.forEach((g, i) => {
+      if (g === ' ') { html += '</span> <span class="word" aria-hidden="true">'; return; }
+      const a = rand(0, 6.283), r = rand(160, 420);
+      html += `<span class="ch" style="--i:${i};--fx:${(Math.cos(a) * r) | 0}px;--fy:${(Math.sin(a) * r) | 0}px;--fr:${rand(-140, 140) | 0}deg">${g}</span>`;
+    });
+    el.innerHTML = html + '</span>';
   });
 
   // Line-by-line shayari
@@ -53,8 +57,9 @@
       if (!child.classList.contains('script')) child.classList.add('rv');
       if (child.classList.contains('card')) {
         let j = t + 0.35;
-        [...child.children].forEach((c) => {
+        [...child.children].forEach((c, k) => {
           c.classList.add('rv');
+          c.style.setProperty('--fx', (k % 2 ? 70 : -70) + 'px');
           c.style.setProperty('--d', j.toFixed(2) + 's');
           j += 0.14;
         });
@@ -92,6 +97,7 @@
     counter.classList.add('tick');
     $('#progress').style.width = (n / TOTAL) * 100 + '%';
 
+    flightFor(n);
     if (n === 20) { fireworks(); setTimeout(() => balloons(16), 900); }
     if (n === 16) { sparkleBurst(innerWidth / 2, innerHeight / 2, 70); emojiBurst(innerWidth / 2, innerHeight / 2, ['💍', '💖', '✨', '🌹'], 20); }
     if (n === 2) { setTimeout(() => sideCannons(), 600); setTimeout(() => balloons(12), 300); }
@@ -101,6 +107,9 @@
     if (n < 1 || n > TOTAL || n === current || busy || !started) return;
     busy = true;
     const old = $('#s' + current);
+    $('#app').classList.toggle('back', n < current);
+    warp = 1; warpDir = n < current ? -1 : 1;
+    scatterFlies();
     old.classList.add('leaving');
     const wipe = $('#wipe');
     wipe.classList.remove('go');
@@ -191,12 +200,35 @@
     startMusic();
     $('#intro').classList.add('out');
     document.body.classList.add('started');
-    setTimeout(() => {
+    warp = 1; warpDir = 1;
+    release(r.left + r.width / 2, r.top, 16);
+
+    const begin = () => {
+      if (started) return;
       started = true;
+      removeEventListener('pointerdown', skip);
+      removeEventListener('keydown', skip);
       show(1);
       $('#navHint').classList.add('show');
       setTimeout(() => $('#navHint').classList.remove('show'), 6000);
-    }, 650);
+    };
+    const skip = () => { swarm = null; skipped = true; begin(); };
+    let skipped = false;
+    if (reduced) { setTimeout(begin, 650); }
+    else {
+      const font = document.fonts ? document.fonts.load('100px "Great Vibes"', 'Shreya').catch(() => {}) : null;
+      setTimeout(() => {
+        addEventListener('pointerdown', skip);
+        addEventListener('keydown', skip);
+        // never hold the story up for a slow font
+        Promise.race([font, new Promise((ok) => setTimeout(ok, 1200))]).then(() => {
+          if (skipped) return;
+          writeName('Shreya');
+          setTimeout(() => { if (!skipped) { warp = 1; tinkle(); } }, NAME_OUT * 1000);
+          setTimeout(begin, (NAME_OUT + .35) * 1000);
+        });
+      }, 450);
+    }
     setTimeout(() => $('#intro').remove(), 1800);
   });
 
@@ -222,6 +254,7 @@
     const [x, y] = centerOf(g);
     burst(x, y, 140);
     emojiBurst(x, y, ['💖', '✨', '💍', '💝', '🌸'], 22);
+    release(x, y, 16);
     confetti();
     pop();
   }
@@ -241,6 +274,8 @@
     const [x, y] = centerOf(e);
     emojiBurst(x, y, ['🌸', '🌷', '💗', '🌹', '✨', '💍'], 30);
     sparkleBurst(x, y, 60);
+    release(x, y, 18);
+    plane(x, y);
     pop();
   }
 
@@ -255,7 +290,7 @@
     whoosh();
     const wish = $('#wish');
     setTimeout(() => {
-      wish.textContent = 'Kaleshi said YES! May our love shine forever! 💍❤️';
+      wish.textContent = 'Shreya said YES! May our love shine forever! 💍❤️';
       wish.classList.add('swap');
       const [x, y] = centerOf($('#cake'));
       burst(x, y, 160);
@@ -333,7 +368,7 @@
     const curBpm = bpms[Math.min(heartTaps - 1, bpms.length - 1)];
     bpmText.textContent = `Pulse: ${curBpm} BPM 💓`;
     if (heartTaps >= 2) {
-      msg.textContent = '"See? Every single beat whispers your name, Kaleshi. Now, take my hand..."';
+      msg.textContent = '"See? Every single beat whispers your name, Shreya. Now, take my hand..."';
       msg.style.color = '#ffe1a6';
     }
   }
@@ -341,7 +376,7 @@
   let noDodges = 0;
   const noQuotes = [
     'Arey aise kaise No? 😂',
-    'Option disabled for Kaleshi! 😜',
+    'Option disabled for Shreya! 😜',
     'Error 404: No not found! 💖',
     'Nakhre kam karo! Say YES! 🤭',
     'Pakdi gayi! Only YES works! 💍',
@@ -380,7 +415,7 @@
       yesBtn.textContent = 'SHE SAID YES! 💍💖';
       yesBtn.style.pointerEvents = 'none';
     }
-    fb.textContent = 'Best decision ever, Kaleshi! Forever & Always! ❤️🎉';
+    fb.textContent = 'Best decision ever, Shreya! Forever & Always! ❤️🎉';
     fb.style.color = '#ffe1a6';
 
     const [x, y] = centerOf(yesBtn || document.body);
@@ -388,6 +423,8 @@
     emojiBurst(x, y, ['💍', '💖', '🌹', '✨', '💐', '🎉'], 40);
     confetti();
     fireworks();
+    release(x, y, 34);
+    releaseLanterns(16);
     setTimeout(() => balloons(20), 800);
 
     if (ac && musicOn) {
@@ -437,6 +474,7 @@
     sparkleBurst(e.clientX, e.clientY, 16);
     emojiBurst(e.clientX, e.clientY, ['💗', '✨', '💖'], 3, 14, 22, 5);
     shockwave(e.clientX, e.clientY, 60, '#ff9cc6');
+    callFlies(e.clientX, e.clientY);
     tinkle();
   });
 
@@ -474,6 +512,8 @@
     h.className = 'heart';
     const dur = rand(7, 13);
     h.innerHTML = `<span style="animation-duration:${rand(1.6, 3).toFixed(2)}s">${pick(['❤️', '💕', '💗', '🌸', '✨', '💖', '💍', '🌹', '💌'])}</span>`;
+    for (const v of ['--x1', '--x2', '--x3']) h.style.setProperty(v, rand(-14, 14).toFixed(1) + 'vw');
+    h.style.setProperty('--r', rand(-50, 50).toFixed(0) + 'deg');
     h.style.left = rand(0, 100) + 'vw';
     h.style.fontSize = rand(12, 30) + 'px';
     h.style.animationDuration = dur + 's';
@@ -562,7 +602,7 @@
 
   let px = 0, py = 0, lvl = 0;
   const auroraEl = $('#aurora');
-  function drawBg(t) {
+  function drawBg(t, k) {
     lvl += (audioLevel() - lvl) * .12;
     auroraEl.style.setProperty('--lvl', lvl.toFixed(3));
     bctx.clearRect(0, 0, W, H);
@@ -579,7 +619,20 @@
       bctx.drawImage(glow(b.c), b.x - b.r - px * .5, b.y - b.r - py * .5, s, s);
     }
 
+    warp *= Math.pow(.955, k);
+    if (warp < .004) warp = 0;
     for (const s of stars) {
+      if (warp && !reduced) {
+        const dx = s.x - W / 2, dy = s.y - H / 2, z = warp * warpDir * s.z;
+        s.x += dx * z * .055 * k; s.y += dy * z * .055 * k;
+        if (s.x < -20 || s.x > W + 20 || s.y < -20 || s.y > H + 20) { s.x = W / 2 + rand(-.3, .3) * W; s.y = H / 2 + rand(-.3, .3) * H; }
+        else if (Math.abs(dx) + Math.abs(dy) < 14) { s.x = rand(0, W); s.y = rand(0, H); }
+        else {
+          bctx.globalAlpha = Math.min(1, warp * 1.3) * s.z;
+          bctx.strokeStyle = '#ffd6ea'; bctx.lineWidth = s.r * 1.3;
+          bctx.beginPath(); bctx.moveTo(s.x, s.y); bctx.lineTo(s.x - dx * z * .38, s.y - dy * z * .38); bctx.stroke();
+        }
+      }
       const a = .35 + .65 * Math.abs(Math.sin(t / 1000 * s.tw + s.ph));
       const x = s.x - px * s.z, y = s.y - py * s.z;
       bctx.globalAlpha = a;
@@ -634,6 +687,8 @@
       bctx.drawImage(petalSprite(p.c), -p.s, -p.s, p.s * 2, p.s * 2);
       bctx.restore();
     }
+    drawLanterns(t, k);
+    drawFlies(bctx, false);
     bctx.globalAlpha = 1;
   }
 
@@ -761,14 +816,15 @@
     boom(false);
   }
 
-  let fwTimer = null;
+  let fwTimer = null, fwScene = 0;
   function fireworks() {
     stopFireworks();
     if (reduced) { rain(40); return; }
     confetti();
+    fwScene = current;
     let count = 0;
     fwTimer = setInterval(() => {
-      if (current !== 20) return stopFireworks();
+      if (current !== fwScene) return stopFireworks();
       launch();
       if (Math.random() < .5) setTimeout(launch, 180);
       if (++count % 6 === 0) rain(60);
@@ -863,18 +919,348 @@
     fctx.globalCompositeOperation = 'source-over';
   }
 
+  /* ---------------- Flight: butterflies, paper planes, lanterns, warp, name swarm ---------------- */
+
+  const WINGS = [['#ff6fae', '#ffd6ea'], ['#ffd277', '#fff4d6'], ['#c77dff', '#f0dcff'], ['#ff9cc6', '#ffffff']];
+  const wingCache = {};
+  // right-hand wing pair, body edge at x = 0 of an 80x100 sprite
+  function wingSprite(i) {
+    if (wingCache[i]) return wingCache[i];
+    const [c, hi] = WINGS[i];
+    const cv = document.createElement('canvas');
+    cv.width = 80; cv.height = 100;
+    const x = cv.getContext('2d');
+    const g = x.createRadialGradient(0, 50, 4, 8, 48, 76);
+    g.addColorStop(0, hi); g.addColorStop(.45, c); g.addColorStop(1, '#5a1040');
+    x.fillStyle = g; x.strokeStyle = '#3a0a2c'; x.lineWidth = 2;
+    const upper = new Path2D('M0,50 C10,14 46,0 70,6 C82,12 72,44 48,52 C30,58 10,56 0,50Z');
+    const lower = new Path2D('M0,50 C20,54 52,56 56,72 C58,90 40,98 26,90 C12,82 4,66 0,50Z');
+    for (const p of [lower, upper]) { x.fill(p); x.stroke(p); }
+    x.strokeStyle = hi + '88'; x.lineWidth = 1;
+    for (const [ex, ey] of [[62, 14], [64, 30], [48, 46], [48, 74], [32, 88]]) {
+      x.beginPath(); x.moveTo(2, 50); x.quadraticCurveTo(ex * .5, ey, ex, ey); x.stroke();
+    }
+    x.fillStyle = '#ffffffcc';
+    for (const [ex, ey, r] of [[66, 13, 2.6], [69, 22, 2], [66, 31, 1.6], [50, 78, 2], [42, 88, 1.6]]) {
+      x.beginPath(); x.arc(ex, ey, r, 0, 6.283); x.fill();
+    }
+    return (wingCache[i] = cv);
+  }
+
+  let flies = [], planes = [], lanterns = [];
+  let warp = 0, warpDir = 1;
+
+  function newFly(o = {}) {
+    return Object.assign({
+      x: rand(0, W), y: rand(0, H), vx: rand(-1, 1), vy: rand(-1, 1), head: rand(0, 6.28),
+      s: rand(11, 19), wing: (Math.random() * WINGS.length) | 0, ph: rand(0, 6.28), flap: rand(.24, .36),
+      seed: rand(0, 1000), front: false, temp: false, age: 0, tgt: null, perch: 0, next: rand(180, 600), roll: 0,
+    }, o);
+  }
+
+  function initFlies() {
+    if (reduced) return;
+    const n = W < 600 ? 5 : 9;
+    flies = Array.from({ length: n }, (_, i) => newFly({ front: i % 3 === 0 }));
+  }
+
+  // butterflies released from a point; they fly off-screen and are removed
+  function release(x, y, n = 14) {
+    if (reduced) return;
+    n = Math.min(W < 600 ? Math.ceil(n * .6) : n, 60 - flies.length);
+    for (let i = 0; i < n; i++) {
+      const a = rand(-Math.PI, 0), sp = rand(3, 8);
+      flies.push(newFly({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, front: true, temp: true, s: rand(11, 23), flap: rand(.38, .55) }));
+    }
+  }
+
+  // a loose flock crossing the screen
+  function flock(n = 14) {
+    if (reduced) return;
+    n = Math.min(W < 600 ? Math.ceil(n * .6) : n, 60 - flies.length);
+    const dir = Math.random() < .5 ? 1 : -1, y0 = rand(H * .45, H * .8);
+    for (let i = 0; i < n; i++) {
+      flies.push(newFly({
+        x: (dir > 0 ? 0 : W) - dir * rand(20, 240), y: y0 + rand(-110, 110), vx: dir * rand(4, 6), vy: rand(-2, 0),
+        front: i % 2 === 0, temp: true, cross: dir, s: rand(11, 23), flap: rand(.36, .5),
+      }));
+    }
+  }
+
+  function callFlies(x, y) {
+    for (const f of flies) {
+      if (f.temp) continue;
+      f.perch = 0; f.edge = false;
+      f.tgt = [x + rand(-50, 50), y + rand(-50, 50)]; f.next = rand(90, 170);
+    }
+  }
+
+  function scatterFlies() {
+    for (const f of flies) {
+      const a = Math.atan2(f.y - H / 2, f.x - W / 2);
+      f.vx += Math.cos(a) * 7; f.vy += Math.sin(a) * 7;
+      f.perch = 0; f.edge = false; f.tgt = null; f.next = rand(200, 500);
+    }
+  }
+
+  function moveFlies(t, k) {
+    for (let i = flies.length - 1; i >= 0; i--) {
+      const f = flies[i];
+      f.age += k;
+      if (f.perch > 0) {
+        f.perch -= k;
+        f.ph += .05 * k;
+        if (f.perch <= 0 || (seen && Math.hypot(mx - f.x, my - f.y) < 70)) {
+          f.perch = 0; f.edge = false; f.tgt = null; f.vy = -4; f.vx = rand(-3, 3); f.next = rand(300, 800);
+        }
+        continue;
+      }
+      f.ph += f.flap * k;
+      let ax = Math.sin(t / 700 + f.seed) * .07 + Math.sin(t / 310 + f.seed * 2) * .05;
+      let ay = Math.cos(t / 560 + f.seed * 1.7) * .07 - Math.sin(f.ph) * .06;
+      if (f.temp) {
+        ax += f.cross ? f.cross * .05 : (f.x > W / 2 ? .03 : -.03);
+        ay -= f.cross ? .02 : .045;
+        if (f.age > 60 && (f.x < -80 || f.x > W + 80 || f.y < -80 || f.y > H + 80) || f.age > 900) { flies.splice(i, 1); continue; }
+      } else {
+        f.next -= k;
+        if (f.next <= 0) {
+          f.next = rand(240, 620);
+          f.edge = false;
+          f.tgt = [rand(W * .05, W * .95), rand(H * .08, H * .9)];
+          // sometimes come to rest on the top edge of the current card
+          const card = started && Math.random() < .4 && $('.scene.active .card');
+          const r = card && card.getBoundingClientRect();
+          if (r && r.width && r.top > 60 && r.top < H - 80) {
+            f.tgt = [Math.random() < .5 ? r.left + rand(12, 60) : r.right - rand(12, 60), r.top - 3];
+            f.edge = true; f.front = true;
+          }
+        }
+        if (f.tgt) {
+          const dx = f.tgt[0] - f.x, dy = f.tgt[1] - f.y, d = Math.hypot(dx, dy) || 1;
+          const pull = Math.min(.13, d / 900 + .03);
+          ax += dx / d * pull; ay += dy / d * pull;
+          if (f.edge && d < 60) { f.vx *= .88; f.vy *= .88; f.x += dx * .06 * k; f.y += dy * .06 * k; }
+          if (f.edge && d < 5) { f.perch = rand(200, 420); f.head = rand(-.4, .4); f.vx = f.vy = 0; continue; }
+        }
+        if (f.x < 0) ax += .15; if (f.x > W) ax -= .15;
+        if (f.y < 0) ay += .15; if (f.y > H) ay -= .15;
+      }
+      f.vx = (f.vx + ax * k) * Math.pow(.975, k); f.vy = (f.vy + ay * k) * Math.pow(.975, k);
+      f.x += f.vx * k; f.y += f.vy * k;
+      const want = Math.atan2(f.vy, f.vx) + Math.PI / 2;
+      f.head += Math.atan2(Math.sin(want - f.head), Math.cos(want - f.head)) * .08 * k;
+      if (Math.random() < (f.temp ? .16 : .06) * k) {
+        fxParts.push({ type: 'spark', x: f.x, y: f.y, vx: rand(-.3, .3), vy: rand(.1, .5), g: .01, drag: .97, life: 1, decay: .022, size: rand(.8, 1.7), color: WINGS[f.wing][0] });
+      }
+    }
+  }
+
+  function drawFlies(c, front) {
+    c.globalCompositeOperation = 'source-over';
+    for (const f of flies) {
+      if (f.front !== front) continue;
+      const open = f.perch > 0 ? .3 + .7 * Math.abs(Math.cos(f.ph)) : .16 + .84 * Math.abs(Math.cos(f.ph));
+      const w = f.s * .8, h = f.s, im = wingSprite(f.wing);
+      c.save();
+      c.translate(f.x, f.y);
+      c.globalAlpha = .22;
+      c.drawImage(glow(WINGS[f.wing][0]), -h * 1.5, -h * 1.5, h * 3, h * 3);
+      c.rotate(f.head);
+      c.globalAlpha = front ? .95 : .65;
+      for (const side of [1, -1]) {
+        c.save(); c.scale(side * open, 1); c.drawImage(im, 0, -h, w * 2, h * 2); c.restore();
+      }
+      c.fillStyle = '#2a0820';
+      c.beginPath(); c.ellipse(0, 0, h * .08, h * .5, 0, 0, 6.283); c.fill();
+      c.strokeStyle = '#ffe1a6aa'; c.lineWidth = .8;
+      c.beginPath(); c.moveTo(0, -h * .42); c.quadraticCurveTo(-h * .1, -h * .8, -h * .3, -h * .95);
+      c.moveTo(0, -h * .42); c.quadraticCurveTo(h * .1, -h * .8, h * .3, -h * .95); c.stroke();
+      c.restore();
+    }
+    c.globalAlpha = 1;
+  }
+
+  // love-letter plane: crosses the screen, looping once on the way
+  function plane(fromX, fromY) {
+    if (reduced || planes.length > 1) return;
+    const dir = fromX === undefined && Math.random() < .5 ? -1 : 1;
+    const sx = fromX === undefined ? (dir > 0 ? -60 : W + 60) : fromX;
+    planes.push({
+      t: 0, dir, sx, sy: fromY === undefined ? rand(H * .5, H * .8) : fromY,
+      ex: dir > 0 ? W + 90 : -90, ey: rand(H * .04, H * .25), R: Math.min(W, H) * rand(.11, .16), trail: [],
+    });
+  }
+  function planeAt(p, t) {
+    const l = Math.min(1, Math.max(0, (t - .3) / .36)), th = l * l * (3 - 2 * l) * Math.PI * 2;
+    return [
+      p.sx + (p.ex - p.sx) * t + p.dir * Math.sin(th) * p.R,
+      p.sy + (p.ey - p.sy) * t - (1 - Math.cos(th)) * p.R + Math.sin(t * 9) * 8,
+    ];
+  }
+  function drawPlanes(k) {
+    fctx.globalCompositeOperation = 'source-over';
+    for (let i = planes.length - 1; i >= 0; i--) {
+      const p = planes[i];
+      p.t += .0052 * k;
+      const [x, y] = planeAt(p, p.t), [x2, y2] = planeAt(p, p.t + .004);
+      if (p.t < 1) p.trail.push([x, y]);
+      if (p.trail.length > 85 || p.t >= 1) p.trail.shift();
+      if (p.t >= 1 && !p.trail.length) { planes.splice(i, 1); continue; }
+      fctx.fillStyle = '#ffe1a6';
+      for (let j = 0; j < p.trail.length; j += 1) {
+        // dots stay anchored in space as the trail is trimmed from its tail
+        const q = p.trail[j];
+        if (q[2] === undefined) q[2] = (p.n = (p.n || 0) + 1) % 4 === 0;
+        if (!q[2]) continue;
+        fctx.globalAlpha = j / p.trail.length * .75;
+        fctx.beginPath(); fctx.arc(q[0], q[1], 1.6, 0, 6.283); fctx.fill();
+      }
+      if (p.t >= 1) continue;
+      const s = W < 600 ? 17 : 23;
+      fctx.save();
+      fctx.globalAlpha = 1;
+      fctx.translate(x, y); fctx.rotate(Math.atan2(y2 - y, x2 - x));
+      if (p.dir < 0) fctx.scale(1, -1);
+      const tri = (col, ...pts) => {
+        fctx.fillStyle = col; fctx.beginPath();
+        pts.forEach(([a, b], n) => fctx[n ? 'lineTo' : 'moveTo'](a * s, b * s));
+        fctx.closePath(); fctx.fill();
+      };
+      tri('#ffd0e2', [1.2, 0], [-.9, -.75], [-.5, -.08]);
+      tri('#c9588a', [1.2, 0], [-.5, -.08], [-.55, .5]);
+      tri('#fff6fa', [1.2, 0], [-.5, -.08], [-1, .42]);
+      fctx.restore();
+      if (Math.random() < .35) fxParts.push({ type: 'spark', x, y, vx: rand(-.4, .4), vy: rand(-.2, .6), g: .02, drag: .96, life: 1, decay: .025, size: rand(1, 2.2), color: '#ffe1a6' });
+    }
+    fctx.globalAlpha = 1;
+  }
+
+  // glowing sky lanterns behind the content
+  let lanternSpr = null;
+  function lanternSprite() {
+    if (lanternSpr) return lanternSpr;
+    const cv = document.createElement('canvas');
+    cv.width = 80; cv.height = 100;
+    const x = cv.getContext('2d');
+    const g = x.createLinearGradient(0, 8, 0, 92);
+    g.addColorStop(0, '#c2456b'); g.addColorStop(.5, '#ff9a5c'); g.addColorStop(1, '#fff0b8');
+    x.fillStyle = g;
+    x.fill(new Path2D('M22,90 C16,70 6,46 12,26 C18,6 62,6 68,26 C74,46 64,70 58,90Z'));
+    x.strokeStyle = '#7a203f55'; x.lineWidth = 1.5;
+    x.stroke(new Path2D('M40,11 V90 M27,14 C22,40 28,70 32,90 M53,14 C58,40 52,70 48,90'));
+    x.fillStyle = '#7a203f'; x.fillRect(22, 89, 36, 4);
+    return (lanternSpr = cv);
+  }
+  function releaseLanterns(n) {
+    if (reduced) return;
+    if (W < 600) n = Math.ceil(n * .6);
+    for (let i = 0; i < n; i++) {
+      const z = rand(.35, 1);
+      lanterns.push({ x: rand(0, W), y: rand(H * .35, H * 1.5), z, s: 34 * z, v: rand(.5, .9) * z + .2, ph: rand(0, 6.28), scene: current, a: .01 });
+    }
+    lanterns.sort((a, b) => a.z - b.z);
+  }
+  function drawLanterns(t, k) {
+    for (let i = lanterns.length - 1; i >= 0; i--) {
+      const l = lanterns[i];
+      l.y -= l.v * k;
+      l.a = l.scene !== current ? l.a - .015 * k : Math.min(1, l.a + .012 * k);
+      if (l.y < -90) l.y = H + rand(60, 260);
+      if (l.a <= 0) lanterns.splice(i, 1);
+    }
+    for (const l of lanterns) {
+      const x = l.x + Math.sin(t / 2200 + l.ph) * 26 * l.z - px * l.z, s = l.s;
+      bctx.save();
+      bctx.translate(x, l.y - py * l.z); bctx.rotate(Math.sin(t / 1700 + l.ph) * .09);
+      bctx.globalCompositeOperation = 'lighter';
+      bctx.globalAlpha = l.a * (.34 + .08 * Math.sin(t / 160 + l.ph));
+      bctx.drawImage(glow('#ffb35c'), -s * 2.2, -s * 1.9, s * 4.4, s * 4.4);
+      bctx.globalCompositeOperation = 'source-over';
+      bctx.globalAlpha = l.a * (.45 + .5 * l.z);
+      bctx.drawImage(lanternSprite(), -s * .8, -s, s * 1.6, s * 2);
+      bctx.restore();
+    }
+    bctx.globalAlpha = 1;
+  }
+
+  // sparks fly in from every side, write the name, then rush past the viewer
+  let swarm = null;
+  function writeName(text) {
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const x = cv.getContext('2d', { willReadFrequently: true });
+    const font = (s) => `${s}px "Great Vibes", cursive`;
+    x.font = font(100);
+    const size = Math.min(W * .8 / x.measureText(text).width * 100, H * .55, 330);
+    x.font = font(size); x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#fff'; x.fillText(text, W / 2, H / 2);
+    const d = x.getImageData(0, 0, W, H).data, pts = [], step = size > 200 ? 4 : 3;
+    for (let yy = 0; yy < H; yy += step) for (let xx = 0; xx < W; xx += step) if (d[(yy * W + xx) * 4 + 3] > 120) pts.push([xx, yy]);
+    pts.sort(() => Math.random() - .5);
+    const R = Math.hypot(W, H) * .6;
+    swarm = {
+      t0: performance.now(),
+      p: pts.slice(0, W < 600 ? 900 : 1700).map(([hx, hy]) => {
+        const a = rand(0, 6.283), r = R * rand(.8, 1.3);
+        return {
+          hx, hy, sx: W / 2 + Math.cos(a) * r, sy: H / 2 + Math.sin(a) * r, curl: rand(120, 380) * (Math.random() < .5 ? 1 : -1),
+          dl: hx / W * .5 + rand(0, .3), ph: rand(0, 6.28), s: rand(5, 9), c: pick(['#ff9cc6', '#ffe1a6', '#ffd6ea', '#ff6fae']),
+        };
+      }),
+    };
+  }
+  const NAME_IN = 1.9, NAME_OUT = 3.1, NAME_END = 3.9;
+  function drawSwarm() {
+    if (!swarm) return;
+    const t = (performance.now() - swarm.t0) / 1000;
+    if (t > NAME_END) { swarm = null; return; }
+    fctx.globalCompositeOperation = 'lighter';
+    for (const p of swarm.p) {
+      const u = Math.min(1, Math.max(0, (t - p.dl) / (NAME_IN - .8))), e = 1 - Math.pow(1 - u, 3);
+      const dx = p.hx - p.sx, dy = p.hy - p.sy, L = Math.hypot(dx, dy) || 1, bend = Math.sin(e * Math.PI) * p.curl;
+      let x = p.sx + dx * e - dy / L * bend, y = p.sy + dy * e + dx / L * bend, s = p.s, a = Math.min(1, u * 3);
+      if (u === 1) { a = .7 + .3 * Math.sin(t * 7 + p.ph); y += Math.sin(t * 3 + p.hx / 70) * 2.5; }
+      if (t > NAME_OUT) {
+        const o = (t - NAME_OUT) / (NAME_END - NAME_OUT), z = 1 + o * o * 6;
+        x = W / 2 + (x - W / 2) * z; y = H / 2 + (y - H / 2) * z; s *= 1 + o * 2; a *= 1 - o;
+      }
+      fctx.globalAlpha = Math.max(0, a);
+      fctx.drawImage(glow(p.c), x - s / 2, y - s / 2, s, s);
+      fctx.fillStyle = '#fff';
+      fctx.fillRect(x - .8, y - .8, 1.6, 1.6);
+    }
+    fctx.globalAlpha = 1;
+  }
+
+  // what takes flight as each chapter opens
+  function flightFor(n) {
+    if (n === 20) { releaseLanterns(22); flock(20); }
+    else if (n === 18 || n === 19) releaseLanterns(12);
+    else if (n % 3 === 2) flock(14);
+    else if (n > 1) plane();
+  }
+
+  let lastT = 0;
   function loop(t) {
+    const k = Math.min(3, (t - lastT) / 16.67 || 1); // frame-rate independent step
+    lastT = t;
     if (finePointer && seen) {
       rx += (mx - rx) * .2; ry += (my - ry) * .2;
       ringEl.style.transform = `translate3d(${rx}px,${ry}px,0)`;
     }
-    drawBg(t);
+    moveFlies(t, k);
+    drawBg(t, k);
     drawFx();
+    drawPlanes(k);
+    drawFlies(fctx, true);
+    drawSwarm();
     requestAnimationFrame(loop);
   }
 
   addEventListener('resize', resize);
   resize();
+  initFlies();
   requestAnimationFrame(loop);
 
   /* ---------------- Music (Web Audio, synthesized arrangement) ----------------
