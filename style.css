@@ -1,5 +1,5 @@
 /* =========================================================
-   For Kaleshi — premium romantic proposal experience
+   For Shreya — premium romantic proposal experience
    ========================================================= */
 
 @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
@@ -106,9 +106,12 @@ body{
 }
 .heart span{display:inline-block;animation:sway ease-in-out infinite alternate;filter:drop-shadow(0 0 8px #ff6fae88)}
 @keyframes heartUp{
-  0%{transform:translateY(0) scale(.6);opacity:0}
-  10%{opacity:.9}
-  100%{transform:translateY(-115vh) scale(1.1);opacity:0}
+  0%{transform:translate(0,0) scale(.5);opacity:0}
+  12%{opacity:.9}
+  35%{transform:translate(var(--x1,0),-38vh) rotate(var(--r,0deg)) scale(.8)}
+  68%{transform:translate(var(--x2,0),-76vh) rotate(calc(var(--r,0deg) * -1)) scale(1)}
+  85%{opacity:.8}
+  100%{transform:translate(var(--x3,0),-115vh) rotate(var(--r,0deg)) scale(1.15);opacity:0}
 }
 @keyframes sway{
   from{transform:translateX(-22px) rotate(-18deg)}
@@ -172,10 +175,12 @@ body{
 #intro{
   position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;
   background:radial-gradient(circle at 50% 45%,#3b0630 0%,#12000f 70%);
-  transition:opacity 1.2s ease, clip-path 1.4s var(--ease-out), filter 1.2s;
-  clip-path:circle(150% at 50% 50%);
+  transition:opacity .9s ease;overflow:hidden;
 }
-#intro.out{clip-path:circle(0% at 50% 50%);opacity:0;filter:blur(10px);pointer-events:none}
+#intro.out{opacity:0;pointer-events:none}
+/* fly through the ring */
+#intro.out .intro-inner{animation:flyThrough .95s cubic-bezier(.6,0,.8,.4) forwards}
+@keyframes flyThrough{to{transform:scale(5);opacity:0}}
 .intro-inner{padding:20px;animation:introIn 1.6s var(--ease-out) both}
 @keyframes introIn{from{opacity:0;transform:scale(.9);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 .orb{position:relative;width:200px;height:200px;margin:0 auto 30px;display:grid;place-items:center}
@@ -216,8 +221,10 @@ body{
 /* exit animation (#app prefix beats per-scene #id rules) */
 #app .scene.leaving{animation:leave .6s cubic-bezier(.7,0,.84,0) forwards;pointer-events:none}
 @keyframes leave{
-  to{opacity:0;transform:scale(.92) translateY(-30px);filter:blur(14px)}
+  to{opacity:0;transform:translateZ(820px) rotateZ(-3deg)}
 }
+#app.back .scene.leaving{animation-name:leaveBack}
+@keyframes leaveBack{to{opacity:0;transform:translateZ(-2200px)}}
 
 /* ---------- Typography ---------- */
 
@@ -243,7 +250,8 @@ p{font-size:15px;line-height:2;color:#ffe6ef;margin:10px auto;font-weight:300}
   text-shadow:0 0 25px #ff398d,0 0 60px #ff398d66;
   padding:0 6px;
 }
-.script .ch{display:inline-block;white-space:pre}
+.script .word{display:inline-block;white-space:nowrap}
+.script .ch{display:inline-block}
 .script.sign{font-size:clamp(40px,8vw,54px);margin-top:18px}
 
 .quote{
@@ -347,7 +355,7 @@ p{font-size:15px;line-height:2;color:#ffe6ef;margin:10px auto;font-weight:300}
 .scene.active .btn.rv{animation:btnIn .9s var(--d,0s) var(--ease-back) both}
 
 @keyframes rv{
-  from{opacity:0;translate:0 34px;filter:blur(10px)}
+  from{opacity:0;translate:var(--fx,0) 34px;filter:blur(10px)}
   to{opacity:1;translate:0 0;filter:none}
 }
 @keyframes rvH{
@@ -370,12 +378,12 @@ p{font-size:15px;line-height:2;color:#ffe6ef;margin:10px auto;font-weight:300}
 
 /* letter-by-letter script reveal */
 .scene.active .script .ch{
-  animation:chIn .9s calc(var(--d,0s) + var(--i) * 45ms) var(--ease-out) both;
+  animation:chIn 1.25s calc(var(--d,0s) + var(--i) * 45ms) var(--ease-out) both;
 }
 @keyframes chIn{
-  0%{opacity:0;transform:translateY(30px) rotate(12deg) scale(.6);filter:blur(8px)}
-  60%{opacity:1;filter:none}
-  100%{opacity:1;transform:none;filter:none}
+  0%{opacity:0;transform:translate(var(--fx,0),var(--fy,30px)) rotate(var(--fr,12deg)) scale(2.2)}
+  45%{opacity:1}
+  100%{opacity:1;transform:none}
 }
 
 /* line-by-line shayari reveal */
@@ -389,45 +397,25 @@ p{font-size:15px;line-height:2;color:#ffe6ef;margin:10px auto;font-weight:300}
 
 /* ---------- Per-scene entrances ---------- */
 
-#s1.active{animation:cinema 1.6s var(--ease-out) both}
-#s2.active{animation:curtain 1.3s var(--ease-out) both}
-#s3.active{animation:zoom 1.2s var(--ease-out) both}
-#s4.active{animation:softFade 1.3s both}
-#s5.active{animation:softFade 1.5s both}
-#s6.active{animation:paper 1.3s var(--ease-out) both}
-#s7.active{animation:goldScene 1.2s var(--ease-out) both}
-#s8.active{animation:popScene 1s var(--ease-back) both}
-#s9.active{animation:night 1.4s both}
-#s10.active{animation:letter 1.5s var(--ease-out) both}
-#s11.active{animation:cardScene 1.2s var(--ease-out) both}
-#s12.active{animation:giftScene 1s var(--ease-back) both}
-#s13.active{animation:neonScene 1.2s both}
-#s14.active{animation:royal 1.2s var(--ease-out) both}
-#s15.active{animation:rain 1s var(--ease-out) both}
-#s16.active{animation:envelopeScene 1.4s var(--ease-out) both}
-#s17.active{animation:cakeScene 1s var(--ease-back) both}
-#s18.active{animation:finalScene 1.5s both}
-#s19.active{animation:softFade 1.2s both}
-#s20.active{animation:grand 2s var(--ease-out) both}
+/* six flight paths, rotated so neighbouring chapters never share one */
+#s1.active,#s7.active,#s13.active,#s19.active{animation:flyDeep 1.3s var(--ease-out) both}
+#s2.active,#s8.active,#s14.active{animation:flySwoopL 1.35s var(--ease-out) both}
+#s3.active,#s9.active,#s15.active{animation:flyRise 1.3s var(--ease-out) both}
+#s4.active,#s10.active,#s17.active{animation:flySwoopR 1.35s var(--ease-out) both}
+#s5.active,#s11.active,#s18.active{animation:flySpiral 1.4s var(--ease-out) both}
+#s6.active,#s12.active{animation:flyDive 1.3s var(--ease-out) both}
+#s16.active,#s20.active{animation:flyGrand 1.9s var(--ease-out) both}
+/* going back: the previous chapter returns from behind the viewer */
+#app.back .scene.active{animation:flyBack 1.1s var(--ease-out) both}
 
-@keyframes cinema{from{opacity:0;transform:scale(1.4);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
-@keyframes curtain{from{clip-path:inset(0 50%);opacity:0}to{clip-path:inset(0 0);opacity:1}}
-@keyframes zoom{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
-@keyframes softFade{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:none}}
-@keyframes paper{from{opacity:0;transform:rotateX(70deg) translateY(60px)}to{opacity:1;transform:none}}
-@keyframes goldScene{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
-@keyframes popScene{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@keyframes night{from{opacity:0;filter:brightness(0) blur(6px)}to{opacity:1;filter:none}}
-@keyframes letter{from{opacity:0;transform:rotateY(-80deg)}to{opacity:1;transform:none}}
-@keyframes cardScene{from{opacity:0;transform:translateX(100px) rotateY(-20deg)}to{opacity:1;transform:none}}
-@keyframes giftScene{from{opacity:0;transform:scale(.5) rotate(6deg)}to{opacity:1;transform:none}}
-@keyframes neonScene{0%{opacity:0;filter:brightness(0)}30%{opacity:1;filter:brightness(1.6)}40%{filter:brightness(.4)}55%{filter:brightness(1.4)}100%{opacity:1;filter:none}}
-@keyframes royal{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
-@keyframes rain{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
-@keyframes envelopeScene{from{opacity:0;transform:rotateX(-60deg)}to{opacity:1;transform:none}}
-@keyframes cakeScene{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
-@keyframes finalScene{from{opacity:0;filter:blur(16px)}to{opacity:1;filter:none}}
-@keyframes grand{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes flyDeep{from{opacity:0;transform:translateZ(-2600px)}35%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flySwoopL{from{opacity:0;transform:translate3d(-70vw,20vh,-1500px) rotateY(55deg) rotateZ(-14deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flySwoopR{from{opacity:0;transform:translate3d(70vw,-14vh,-1500px) rotateY(-55deg) rotateZ(14deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flyRise{from{opacity:0;transform:translate3d(0,80vh,-1100px) rotateX(-50deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flyDive{from{opacity:0;transform:translate3d(0,-80vh,-1100px) rotateX(50deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flySpiral{from{opacity:0;transform:translateZ(-2200px) rotateZ(-90deg)}45%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flyGrand{from{opacity:0;transform:translateZ(-5000px) rotateZ(24deg)}40%{opacity:1}to{opacity:1;transform:none}}
+@keyframes flyBack{from{opacity:0;transform:translateZ(700px)}to{opacity:1;transform:none}}
 
 /* ---------- Emoji motion personalities ---------- */
 
